@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Trophy, CheckCircle, AlertTriangle, MapPin, CornerUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+import avatar from './assets/avatar.png';
+
 const ButtonApp = () => {
   const [score, setScore] = useState(0);
   const [animations, setAnimations] = useState([]);
@@ -51,12 +53,16 @@ const ButtonApp = () => {
     <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-4 font-sans text-white">
       <div className="mb-12 text-center">
         <motion.div 
-          initial={{ scale: 0.8 }}
-          animate={{ scale: 1 }}
-          className="flex items-center justify-center gap-3 mb-2"
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="flex flex-col items-center justify-center gap-4 mb-4"
         >
-          <Trophy className="w-10 h-10 text-yellow-400" />
-          <h1 className="text-4xl font-bold tracking-tight">Driver Score</h1>
+          <img 
+            src={avatar} 
+            alt="Avatar" 
+            className="w-32 h-32 rounded-full border-4 border-slate-700 shadow-2xl object-cover"
+          />
+          <h1 className="text-3xl font-bold tracking-tight text-slate-300">Try not to Kill Yourself</h1>
         </motion.div>
         <motion.div 
           key={score}
